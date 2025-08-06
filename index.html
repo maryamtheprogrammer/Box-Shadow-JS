@@ -24,8 +24,10 @@
         <input type="range" id="range2" min="0" max="100">
         <label for="blur">Blur Radius</label>
         <input type="range" id="blur" min="0" max="100">
-        <label for="blur">Color</label>
+        <label for="blur">Shadow Color</label>
         <input type="color" id="color" min="0" max="100">
+        <label for="blur">Box Color</label>
+        <input type="color" id="boxColor" min="0" max="100">
         
     </div>
 
@@ -35,18 +37,22 @@
         range2 = document.getElementById('range2');
         blurr = document.getElementById('blur');
         color = document.getElementById(`color`);
+        boxcolor = document.getElementById(`boxColor`);
         function updateShadow() {
     let h = range1.value;
     let v = range2.value;
     let b = blurr.value;
     let c = color.value;
+    let boxColor = boxcolor.value;
     box.style.boxShadow = `${h}px ${v}px ${b}px ${c}`;
+    box.style.backgroundColor = `${boxColor}`;
 }
 
     range1.addEventListener('input', updateShadow);
     range2.addEventListener('input', updateShadow);
     blurr.addEventListener(`input`, updateShadow);
     color.addEventListener(`input`, updateShadow);
+    boxcolor.addEventListener(`input`, updateShadow);
 
     updateShadow();
 
