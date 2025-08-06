@@ -5,30 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Box Shadow Adjustment</title>
     <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+
+        }
+
+        body{
+            justify-content: center;
+            display: block;
+            background-color: rgb(65, 2, 65);
+        }
+    
         #box{
             width: 50vh;
             height: 50vh;
             background-color: red;
             box-shadow: 10px 5px 2px 3px #2f2f2f;
+            margin-left: 60%;
+            margin-top: 3em;
+        }
+        
+        h1{
+            margin-top: 1em;
+            font-size: 40px;
+        }
+
+        #ranges{
+            border: 2px solid rgb(221, 225, 229);
+            border-radius: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            width: 250px;
+            background-color: aliceblue;
+            padding: 25px;
+            margin-left: 10%;
+            font-size: 20px;
+            margin-top: -15em;
+            transform: scale(1.1);
+
+        }
+
+
+        .range{
+            height: 10px;
+            width: 100%;
+            margin: 5px;
+        }
+        input[type="range"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;    
+  appearance: none;         
+  background: #aaaaaa;
+  cursor: pointer;
+  border-radius: 10px;
+  width: 100%; /* Adjust as needed */
+}
+
+        .color{
+            margin: 5px;
         }
     </style>
 </head>
 <body>
-    <h1>Adjust the box shadow</h1>
+    <h1 style="text-align: center; color: #fff;">Adjust Box Shadow</h1>
     <div id="box"></div>
     <br>
     <div id="ranges">
-        <label for="range1">Horizontal Shadow</label>
-        <input type="range" id="range1" min="0" max="100">
-        <label for="range2">Vertical Shadow</label>
-        <input type="range" id="range2" min="0" max="100">
-        <label for="blur">Blur Radius</label>
-        <input type="range" id="blur" min="0" max="100">
-        <label for="blur">Shadow Color</label>
-        <input type="color" id="color" min="0" max="100">
-        <label for="blur">Box Color</label>
-        <input type="color" id="boxColor" min="0" max="100">
-        
+        <label for="range1">Horizontal Shadow: </label>
+        <input class="range" type="range" id="range1" min="0" max="100">
+        <br>
+        <label for="range2">Vertical Shadow: </label>
+        <input class="range" type="range" id="range2" min="0" max="100">
+        <br>
+
+        <label for="blur">Blur Radius: </label>
+        <input class="range" type="range" id="blur" min="0" max="100">
+        <br>
+
+        <label for="blur">Shadow Color: </label>
+        <input class="color" type="color" id="color" min="0" max="100">
+        <br>
+
+        <label for="blur">Box Color: </label>
+        <input class="color" type="color" id="boxColor" min="0" max="100">
+         <p id="shades"></p>
     </div>
 
     <script>
@@ -38,14 +101,16 @@
         blurr = document.getElementById('blur');
         color = document.getElementById(`color`);
         boxcolor = document.getElementById(`boxColor`);
+        shades = document.getElementById('shades');
         function updateShadow() {
     let h = range1.value;
     let v = range2.value;
     let b = blurr.value;
     let c = color.value;
     let boxColor = boxcolor.value;
-    box.style.boxShadow = `${h}px ${v}px ${b}px ${c}`;
+   let shade =  box.style.boxShadow = `${h}px ${v}px ${b}px ${c}`;
     box.style.backgroundColor = `${boxColor}`;
+    let shadecode = shades.innerText(`${shade}`);
 }
 
     range1.addEventListener('input', updateShadow);
@@ -53,6 +118,7 @@
     blurr.addEventListener(`input`, updateShadow);
     color.addEventListener(`input`, updateShadow);
     boxcolor.addEventListener(`input`, updateShadow);
+    
 
     updateShadow();
 
